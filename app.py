@@ -4,7 +4,7 @@ while True:
     print("\n      MENÚ DE FIGURAS")
     print("1. Cuadrado")
     print("2. Rectángulo")
-    print("3. Triángulo (Área)")
+    print("3. Triángulo")
     print("4. Salir")
     
     opcion = input("\nElige una opción (1-4): ")
@@ -30,12 +30,19 @@ while True:
             print(f"-> Perímetro: {perimetro}")
 
         elif opcion == "3":
-            print("\n--- ÁREA DEL TRIÁNGULO ---")
+            print("\n--- ÁREA Y PERÍMETRO DEL TRIÁNGULO ---")
             base = float(input("Introduce la base: "))
             altura = float(input("Introduce la altura: "))
+            # Para el perímetro de un triángulo equilátero o base simple:
+            lado_a = float(input("Introduce el lado A: "))
+            lado_b = float(input("Introduce el lado B: "))
+            
             area = (base * altura) / 2
-            print(f"\nResultados para base {base} y altura {altura}:")
-            print(f"-> Área: {area}")    
+            perimetro = base + lado_a + lado_b
+            
+            print(f"\nResultados:")
+            print(f"-> Área: {area}")
+            print(f"-> Perímetro: {perimetro}")
 
         elif opcion == "4":
             print("**** BYE! ****")
