@@ -5,9 +5,10 @@ while True:
     print("1. Cuadrado")
     print("2. Rectángulo")
     print("3. Triángulo")
-    print("4. Salir")
+    print("4. Círculo")
+    print("5. Salir")
     
-    opcion = input("\nElige una opción (1-4): ")
+    opcion = input("\nElige una opción (1-5): ")
 
     try:
         if opcion == "1":
@@ -33,18 +34,29 @@ while True:
             print("\n--- ÁREA Y PERÍMETRO DEL TRIÁNGULO ---")
             base = float(input("Introduce la base: "))
             altura = float(input("Introduce la altura: "))
-            # Para el perímetro de un triángulo equilátero o base simple:
-            lado_a = float(input("Introduce el lado A: "))
-            lado_b = float(input("Introduce el lado B: "))
             
             area = (base * altura) / 2
-            perimetro = base + lado_a + lado_b
+            # Usamos Pitágoras para el tercer lado (hipotenusa)
+            tercer_lado = (base**2 + altura**2)**0.5
+            perimetro = base + altura + tercer_lado
             
-            print(f"\nResultados:")
+            print(f"\nResultados para base {base} y altura {altura}:")
             print(f"-> Área: {area}")
-            print(f"-> Perímetro: {perimetro}")
+            print(f"-> Perímetro: {perimetro:.2f}")
 
         elif opcion == "4":
+            print("\n--- ÁREA Y PERÍMETRO DEL CÍRCULO ---")
+            radio = float(input("Introduce el radio del círculo: "))
+            # Fórmulas: Área = pi * r², Perímetro (Circunferencia) = 2 * pi * r
+            pi = 3.1416
+            area = pi * (radio ** 2)
+            perimetro = 2 * pi * radio
+            
+            print(f"\nResultados para un radio de {radio}:")
+            print(f"-> Área: {area:.2f}")
+            print(f"-> Perímetro: {perimetro:.2f}")
+
+        elif opcion == "5":
             print("**** BYE! ****")
             break
         
