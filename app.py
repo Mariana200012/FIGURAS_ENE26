@@ -2,12 +2,15 @@
 
 while True:
 
+    
     print("      MENÚ DE FIGURAS")
+   
     print("1. Cuadrado")
     print("2. Rectángulo")
-    print("3. Salir")
+    print("3. Triángulo (Área)")
+    print("4. Salir")
     
-    opcion = input("\nElige una opción (1-3): ")
+    opcion = input("\nElige una opción (1-4): ")
 
     if opcion == "1":
         print("\n--- ÁREA Y PERÍMETRO DEL CUADRADO ---")
@@ -29,6 +32,14 @@ while True:
         print(f"-> Perímetro: {perimetro}")
 
     elif opcion == "3":
+        print("\n--- ÁREA DEL TRIÁNGULO ---")
+        base = float(input("Introduce la base: "))
+        altura = float(input("Introduce la altura: "))
+        area = (base * altura) / 2
+        print(f"\nResultados para base {base} y altura {altura}:")
+        print(f"-> Área: {area}")    
+
+    elif opcion == "4":
         print("**** BYE! ****")
         break
     
